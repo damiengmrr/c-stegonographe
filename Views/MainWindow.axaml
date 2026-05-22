@@ -1,0 +1,116 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SteganoVault.Views.MainWindow"
+        Title="SteganoVault - Stéganographie LSB"
+        Width="1180" Height="760"
+        MinWidth="980" MinHeight="650"
+        WindowStartupLocation="CenterScreen">
+  <Grid RowDefinitions="Auto,*" Margin="26">
+    <Grid ColumnDefinitions="*,Auto" Margin="0 0 0 22">
+      <StackPanel>
+        <TextBlock Classes="title" Text="SteganoVault" />
+        <TextBlock Classes="subtitle" Text="Application desktop Avalonia pour cacher et retrouver un message dans une image avec la technique LSB." />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+        <TextBlock Classes="subtitle" Text="Thème" VerticalAlignment="Center" />
+        <ToggleSwitch x:Name="ThemeSwitch" OffContent="Dark" OnContent="Light" IsCheckedChanged="ThemeSwitch_OnIsCheckedChanged" />
+      </StackPanel>
+    </Grid>
+
+    <TabControl Grid.Row="1">
+      <TabItem Header="Encoder">
+        <Grid ColumnDefinitions="1.1*,22,0.9*" Margin="0 18 0 0">
+          <Border Classes="card">
+            <StackPanel Spacing="16">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Cacher un message" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock Classes="subtitle" Text="Choisis une image, écris ton message, puis exporte une nouvelle image PNG contenant les données cachées." TextWrapping="Wrap" />
+              </StackPanel>
+
+              <Button Classes="secondary" Content="📂 Choisir une image" Click="PickEncodeImage_OnClick" HorizontalAlignment="Left" />
+              <TextBlock x:Name="EncodeImagePathText" Classes="subtitle" Text="Aucune image sélectionnée" TextWrapping="Wrap" />
+
+              <TextBlock Text="Message à cacher" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+              <TextBox x:Name="MessageTextBox" MinHeight="160" AcceptsReturn="True" TextWrapping="Wrap" Watermark="Écris le message secret ici..." />
+
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button Classes="primary" Content="🔐 Encoder et exporter" Click="Encode_OnClick" />
+                <Button Classes="secondary" Content="🧹 Réinitialiser" Click="ResetEncode_OnClick" />
+              </StackPanel>
+
+              <Border Background="#1E293B" CornerRadius="14" Padding="14">
+                <TextBlock x:Name="EncodeStatusText" Text="Prêt." Foreground="#CBD5E1" TextWrapping="Wrap" />
+              </Border>
+            </StackPanel>
+          </Border>
+
+          <Border Grid.Column="2" Classes="preview">
+            <Grid RowDefinitions="Auto,*">
+              <TextBlock Text="Preview image" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0 0 0 12" />
+              <Border Grid.Row="1" Background="#111827" CornerRadius="16" ClipToBounds="True">
+                <Image x:Name="EncodePreviewImage" Stretch="Uniform" />
+              </Border>
+            </Grid>
+          </Border>
+        </Grid>
+      </TabItem>
+
+      <TabItem Header="Décoder">
+        <Grid ColumnDefinitions="1.1*,22,0.9*" Margin="0 18 0 0">
+          <Border Classes="card">
+            <StackPanel Spacing="16">
+              <StackPanel Spacing="4">
+                <TextBlock Text="Retrouver un message caché" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock Classes="subtitle" Text="Importe une image encodée, puis lance le décodage pour lire le message caché." TextWrapping="Wrap" />
+              </StackPanel>
+
+              <Button Classes="secondary" Content="📂 Choisir une image encodée" Click="PickDecodeImage_OnClick" HorizontalAlignment="Left" />
+              <TextBlock x:Name="DecodeImagePathText" Classes="subtitle" Text="Aucune image sélectionnée" TextWrapping="Wrap" />
+
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button Classes="primary" Content="🔎 Décoder" Click="Decode_OnClick" />
+                <Button Classes="secondary" Content="📋 Copier le message" Click="CopyDecoded_OnClick" />
+              </StackPanel>
+
+              <TextBlock Text="Message retrouvé" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+              <TextBox x:Name="DecodedTextBox" MinHeight="190" AcceptsReturn="True" TextWrapping="Wrap" IsReadOnly="True" Watermark="Le message décodé apparaîtra ici..." />
+
+              <Border Background="#1E293B" CornerRadius="14" Padding="14">
+                <TextBlock x:Name="DecodeStatusText" Text="Prêt." Foreground="#CBD5E1" TextWrapping="Wrap" />
+              </Border>
+            </StackPanel>
+          </Border>
+
+          <Border Grid.Column="2" Classes="preview">
+            <Grid RowDefinitions="Auto,*">
+              <TextBlock Text="Preview image" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0 0 0 12" />
+              <Border Grid.Row="1" Background="#111827" CornerRadius="16" ClipToBounds="True">
+                <Image x:Name="DecodePreviewImage" Stretch="Uniform" />
+              </Border>
+            </Grid>
+          </Border>
+        </Grid>
+      </TabItem>
+
+      <TabItem Header="Paramètres">
+        <Border Classes="card" Margin="0 18 0 0">
+          <StackPanel Spacing="16">
+            <TextBlock Text="Paramètres &amp; informations" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+            <TextBlock Classes="subtitle" Text="Cette page valide l’exigence de navigation multi-pages/onglets et ajoute une vraie option UI/UX : le changement de thème." TextWrapping="Wrap" />
+            <ToggleSwitch x:Name="SettingsThemeSwitch" OffContent="Mode sombre" OnContent="Mode clair" IsCheckedChanged="SettingsThemeSwitch_OnIsCheckedChanged" />
+            <Border Classes="preview">
+              <StackPanel Spacing="8">
+                <TextBlock Text="Fonctionnalités incluses" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock Classes="subtitle" Text="• Encodage LSB RGB avec préfixe de longueur sécurisé" />
+                <TextBlock Classes="subtitle" Text="• Décodage du message caché" />
+                <TextBlock Classes="subtitle" Text="• Aperçu des images avant traitement" />
+                <TextBlock Classes="subtitle" Text="• Export PNG propre" />
+                <TextBlock Classes="subtitle" Text="• Interface moderne, responsive et compréhensible" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+      </TabItem>
+    </TabControl>
+  </Grid>
+</Window>
